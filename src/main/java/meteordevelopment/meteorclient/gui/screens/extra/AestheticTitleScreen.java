@@ -45,8 +45,8 @@ public class AestheticTitleScreen extends Screen {
 
     private static final int MARGIN = 6;
     private static final int TOP_BAR_HEIGHT = 20;
-    // Credits start below the close button, with a little breathing room
-    private static final int CREDITS_TOP = MARGIN + TOP_BAR_HEIGHT + 7;
+    private static final int TOP_BAR_MARGIN = 12;
+    private static final int CREDITS_GAP = 10;
     private static final int BUTTON_WIDTH = 150;
     private static final int BUTTON_HEIGHT = 18;
     private static final int BUTTON_GAP = 3;
@@ -119,7 +119,7 @@ public class AestheticTitleScreen extends Screen {
 
     private void initMenu() {
         int menuHeight = BUTTON_COUNT * BUTTON_HEIGHT + (BUTTON_COUNT - 1) * BUTTON_GAP;
-        int top = MARGIN + TOP_BAR_HEIGHT + 2;
+        int top = TOP_BAR_MARGIN + TOP_BAR_HEIGHT + 2;
         int bottom = height - MARGIN - DOCK_HEIGHT - 4;
 
         emblemSize = Math.clamp(bottom - top - menuHeight - EMBLEM_GAP, 0, MAX_EMBLEM_SIZE);
@@ -160,12 +160,25 @@ public class AestheticTitleScreen extends Screen {
     }
 
     private void initTopBar() {
-        TopBarButton account = addRenderableWidget(new TopBarButton.Account(MARGIN, MARGIN, TOP_BAR_HEIGHT, mc.getUser().getName(), skin,
+        TopBarButton account = addRenderableWidget(new TopBarButton.Account(TOP_BAR_MARGIN, TOP_BAR_MARGIN, TOP_BAR_HEIGHT, mc.getUser().getName(), skin,
             () -> mc.gui.setScreen(GuiThemes.get().accountsScreen())));
         account.setTooltip(Tooltip.create(Component.literal("Accounts/Alts")));
 
-        TopBarButton close = addRenderableWidget(new TopBarButton.Close(width - MARGIN - TOP_BAR_HEIGHT, MARGIN, TOP_BAR_HEIGHT, mc::stop));
+        TopBarButton close = addRenderableWidget(new TopBarButton.Close(closeX(), TOP_BAR_MARGIN, TOP_BAR_HEIGHT, mc::stop));
         close.setTooltip(Tooltip.create(Component.literal("Quit")));
+    }
+
+    private int closeX() {
+        return width - TOP_BAR_HEIGHT - TOP_BAR_MARGIN;
+    }
+
+    // Credits sit inline to the left of the close button, vertically centered on the top bar
+    private int creditsTop() {
+        return TOP_BAR_MARGIN + (TOP_BAR_HEIGHT - font.lineHeight) / 2;
+    }
+
+    private int creditsRight() {
+        return closeX() - CREDITS_GAP;
     }
 
     private GlassButton addMenuButton(int x, int y, Component label, Runnable action) {
@@ -225,7 +238,7 @@ public class AestheticTitleScreen extends Screen {
 
         super.extractRenderState(graphics, mouseX, mouseY, a);
 
-        if (Config.get().titleScreenCredits.get()) TitleScreenCredits.render(graphics, CREDITS_TOP);
+        if (Config.get().titleScreenCredits.get()) TitleScreenCredits.render(graphics, creditsTop(), creditsRight());
     }
 
     private void renderEmblem(GuiGraphicsExtractor graphics) {
@@ -275,7 +288,7 @@ public class AestheticTitleScreen extends Screen {
     @Override
     public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
         if (Config.get().titleScreenCredits.get() && event.button() == MOUSE_BUTTON_LEFT) {
-            if (TitleScreenCredits.onClicked(event.x(), event.y(), CREDITS_TOP)) return true;
+            if (TitleScreenCredits.onClicked(event.x(), event.y(), creditsTop(), creditsRight())) return true;
         }
 
         return super.mouseClicked(event, doubleClick);

@@ -33,6 +33,7 @@ public class TitleScreenCredits {
     // [Meteor-] start
     private static final int FORK_AUTHOR_COLOR = 0x89CFF0;
     private static final int DEFAULT_TOP = 3;
+    private static final int DEFAULT_RIGHT_MARGIN = 3;
     // [Meteor-] end
 
     private TitleScreenCredits() {
@@ -129,17 +130,17 @@ public class TitleScreenCredits {
 
     public static void render(GuiGraphicsExtractor graphics) {
         // [Meteor-] start
-        render(graphics, DEFAULT_TOP);
+        render(graphics, DEFAULT_TOP, mc.gui.screen().width - DEFAULT_RIGHT_MARGIN);
     }
 
-    public static void render(GuiGraphicsExtractor graphics, int top) {
+    public static void render(GuiGraphicsExtractor graphics, int top, int right) {
         // [Meteor-] end
         if (credits.isEmpty()) init();
 
         int y = top;
         for (Credit credit : credits) {
             synchronized (credit.text) {
-                int x = mc.gui.screen().width - 3 - mc.font.width(credit.text);
+                int x = right - mc.font.width(credit.text);
 
                 graphics.text(mc.font, credit.text, x, y, -1);
             }
@@ -150,10 +151,10 @@ public class TitleScreenCredits {
 
     public static boolean onClicked(double mouseX, double mouseY) {
         // [Meteor-] start
-        return onClicked(mouseX, mouseY, DEFAULT_TOP);
+        return onClicked(mouseX, mouseY, DEFAULT_TOP, mc.gui.screen().width - DEFAULT_RIGHT_MARGIN);
     }
 
-    public static boolean onClicked(double mouseX, double mouseY, int top) {
+    public static boolean onClicked(double mouseX, double mouseY, int top, int right) {
         // [Meteor-] end
         int y = top;
         for (Credit credit : credits) {
@@ -162,7 +163,7 @@ public class TitleScreenCredits {
                 width = mc.font.width(credit.text);
             }
 
-            int x = mc.gui.screen().width - 3 - width;
+            int x = right - width;
 
             if (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + mc.font.lineHeight + 2) {
                 // [Meteor-] start
