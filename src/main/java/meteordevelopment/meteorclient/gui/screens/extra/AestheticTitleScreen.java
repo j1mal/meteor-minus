@@ -10,7 +10,6 @@ import meteordevelopment.meteorclient.gui.GuiThemes;
 import meteordevelopment.meteorclient.gui.tabs.Tabs;
 import meteordevelopment.meteorclient.systems.config.Config;
 import meteordevelopment.meteorclient.systems.extra.MinusAestheticsConfig;
-import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.PostInit;
 import meteordevelopment.meteorclient.utils.player.TitleScreenCredits;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -43,7 +42,6 @@ public class AestheticTitleScreen extends Screen {
     private static final int OVERLAY = 0xAA0B0E14;
     private static final int PANEL = 0x8010141C;
     private static final int PANEL_BORDER = 0x30FFFFFF;
-    private static final int MUTED_TEXT = 0xFF9AA3B2;
 
     private static final int MARGIN = 6;
     private static final int TOP_BAR_HEIGHT = 20;
@@ -58,7 +56,6 @@ public class AestheticTitleScreen extends Screen {
     private static final int DOCK_HEIGHT = DOCK_BUTTON_SIZE + DOCK_GAP * 2;
     private static final int CARD_WIDTH = 68;
     private static final int CARD_HEIGHT = 96;
-    private static final int STATUS_HEIGHT = 38;
     private static final Identifier EMBLEM = MeteorClient.identifier("icon-minus.png");
     private static final int EMBLEM_TEXTURE_SIZE = 128;
     private static final int MAX_EMBLEM_SIZE = 64;
@@ -237,7 +234,6 @@ public class AestheticTitleScreen extends Screen {
         snow.render(graphics, width, height, now / 1000.0);
         renderEmblem(graphics);
         renderPlayerCard(graphics, mouseX, mouseY, a, frameSeconds);
-        renderStatus(graphics);
         panel(graphics, dockX, dockY, dockWidth, DOCK_HEIGHT, 9);
 
         super.extractRenderState(graphics, mouseX, mouseY, a);
@@ -249,11 +245,6 @@ public class AestheticTitleScreen extends Screen {
         // Very small windows have no room left above the menu
         if (emblemSize < 16) return;
 
-        float radius = emblemSize / 2f;
-        float x = width / 2f;
-        float y = emblemY + radius;
-
-        GlassShapes.circle(graphics, x, y, radius * 1.15f, GlassShapes.withAlpha(BABY_BLUE, 0.08f));
         graphics.blit(RenderPipelines.GUI_TEXTURED, EMBLEM, width / 2 - emblemSize / 2, emblemY, 0, 0,
             emblemSize, emblemSize, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE);
     }
@@ -264,24 +255,6 @@ public class AestheticTitleScreen extends Screen {
         panel(graphics, MARGIN, height - MARGIN - CARD_HEIGHT, CARD_WIDTH, CARD_HEIGHT, 8);
         preview.spin(frameSeconds * DEGREES_PER_SECOND);
         preview.extractRenderState(graphics, mouseX, mouseY, a);
-    }
-
-    private void renderStatus(GuiGraphicsExtractor graphics) {
-        String version = MeteorClient.BUILD_NUMBER.isEmpty()
-            ? MeteorClient.VERSION.toString()
-            : MeteorClient.VERSION + " " + MeteorClient.BUILD_NUMBER;
-        String name = "Meteor- " + version;
-        String modules = Modules.get().getActive().size() + " modules";
-        String fps = mc.getFps() + " FPS";
-
-        int panelWidth = Math.max(font.width(name), Math.max(font.width(modules), font.width(fps))) + 12;
-        int y = height - MARGIN - STATUS_HEIGHT;
-        int right = width - MARGIN - 6;
-
-        panel(graphics, width - MARGIN - panelWidth, y, panelWidth, STATUS_HEIGHT, 8);
-        graphics.text(font, name, right - font.width(name), y + 5, BABY_BLUE);
-        graphics.text(font, modules, right - font.width(modules), y + 15, MUTED_TEXT);
-        graphics.text(font, fps, right - font.width(fps), y + 25, MUTED_TEXT);
     }
 
     private static void panel(GuiGraphicsExtractor graphics, float x, float y, float width, float height, float radius) {
