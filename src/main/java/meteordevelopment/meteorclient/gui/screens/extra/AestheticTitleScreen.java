@@ -8,14 +8,12 @@ package meteordevelopment.meteorclient.gui.screens.extra;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.gui.GuiThemes;
 import meteordevelopment.meteorclient.gui.tabs.Tabs;
-import meteordevelopment.meteorclient.gui.tabs.extra.MinusAestheticsTab;
 import meteordevelopment.meteorclient.systems.config.Config;
 import meteordevelopment.meteorclient.systems.extra.MinusAestheticsConfig;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.utils.PostInit;
 import meteordevelopment.meteorclient.utils.player.TitleScreenCredits;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.components.PlayerSkinWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -43,16 +41,16 @@ public class AestheticTitleScreen extends Screen {
     private static final int OVERLAY = 0xAA0B0E14;
     private static final int PANEL = 0x8010141C;
     private static final int PANEL_BORDER = 0x30FFFFFF;
-    private static final int TEXT = 0xFFE6EAF0;
     private static final int MUTED_TEXT = 0xFF9AA3B2;
-    private static final int ONLINE = 0xFF5BE49B;
 
     private static final int MARGIN = 6;
     private static final int TOP_BAR_HEIGHT = 20;
+    // Credits start below the close button, with a little breathing room
+    private static final int CREDITS_TOP = MARGIN + TOP_BAR_HEIGHT + 7;
     private static final int BUTTON_WIDTH = 150;
     private static final int BUTTON_HEIGHT = 18;
     private static final int BUTTON_GAP = 3;
-    private static final int BUTTON_COUNT = 5;
+    private static final int BUTTON_COUNT = 2;
     private static final int DOCK_BUTTON_SIZE = 20;
     private static final int DOCK_GAP = 4;
     private static final int DOCK_HEIGHT = DOCK_BUTTON_SIZE + DOCK_GAP * 2;
@@ -116,6 +114,7 @@ public class AestheticTitleScreen extends Screen {
 
         initMenu();
         initDock();
+        initTopBar();
     }
 
     private void initMenu() {
@@ -132,9 +131,6 @@ public class AestheticTitleScreen extends Screen {
 
         addMenuButton(x, y, Component.translatable("menu.singleplayer"), this::openSingleplayer);
         restrictMultiplayer(addMenuButton(x, y + step, Component.translatable("menu.multiplayer"), this::openMultiplayer));
-        addMenuButton(x, y + step * 2, Component.literal("Meteor- GUI"), this::openClickGui);
-        addMenuButton(x, y + step * 3, Component.literal("Options"), this::openOptions);
-        addMenuButton(x, y + step * 4, Component.literal("Quit"), mc::stop);
     }
 
     private void initDock() {
@@ -148,29 +144,28 @@ public class AestheticTitleScreen extends Screen {
             GlassButton.Icon icon = icons[i];
 
             Component label = Component.literal(switch (icon) {
-                case Singleplayer -> "Singleplayer";
-                case Multiplayer -> "Multiplayer";
-                case Accounts -> "Accounts/Alts";
                 case ClickGui -> "ClickGUI";
-                case Aesthetics -> "MinusAesthetics";
                 case Options -> "Options";
             });
 
             Runnable action = switch (icon) {
-                case Singleplayer -> this::openSingleplayer;
-                case Multiplayer -> this::openMultiplayer;
-                case Accounts -> () -> mc.gui.setScreen(GuiThemes.get().accountsScreen());
                 case ClickGui -> this::openClickGui;
-                case Aesthetics -> () -> Tabs.get(MinusAestheticsTab.class).openScreen(GuiThemes.get());
                 case Options -> this::openOptions;
             };
 
             int x = dockX + DOCK_GAP + i * (DOCK_BUTTON_SIZE + DOCK_GAP);
             GlassButton button = addRenderableWidget(new GlassButton(x, dockY + DOCK_GAP, DOCK_BUTTON_SIZE, DOCK_BUTTON_SIZE, label, icon, action));
             button.setTooltip(Tooltip.create(label));
-
-            if (icon == GlassButton.Icon.Multiplayer) restrictMultiplayer(button);
         }
+    }
+
+    private void initTopBar() {
+        TopBarButton account = addRenderableWidget(new TopBarButton.Account(MARGIN, MARGIN, TOP_BAR_HEIGHT, mc.getUser().getName(), skin,
+            () -> mc.gui.setScreen(GuiThemes.get().accountsScreen())));
+        account.setTooltip(Tooltip.create(Component.literal("Accounts/Alts")));
+
+        TopBarButton close = addRenderableWidget(new TopBarButton.Close(width - MARGIN - TOP_BAR_HEIGHT, MARGIN, TOP_BAR_HEIGHT, mc::stop));
+        close.setTooltip(Tooltip.create(Component.literal("Quit")));
     }
 
     private GlassButton addMenuButton(int x, int y, Component label, Runnable action) {
@@ -224,14 +219,13 @@ public class AestheticTitleScreen extends Screen {
 
         snow.render(graphics, width, height, now / 1000.0);
         renderEmblem(graphics);
-        renderProfile(graphics);
         renderPlayerCard(graphics, mouseX, mouseY, a, frameSeconds);
         renderStatus(graphics);
         panel(graphics, dockX, dockY, dockWidth, DOCK_HEIGHT, 9);
 
         super.extractRenderState(graphics, mouseX, mouseY, a);
 
-        if (Config.get().titleScreenCredits.get()) TitleScreenCredits.render(graphics);
+        if (Config.get().titleScreenCredits.get()) TitleScreenCredits.render(graphics, CREDITS_TOP);
     }
 
     private void renderEmblem(GuiGraphicsExtractor graphics) {
@@ -245,16 +239,6 @@ public class AestheticTitleScreen extends Screen {
         GlassShapes.circle(graphics, x, y, radius * 1.15f, GlassShapes.withAlpha(BABY_BLUE, 0.08f));
         GlassShapes.crescent(graphics, x, y, radius, radius * 0.42f, -radius * 0.18f, radius * 0.8f, 0xFFFFFFFF);
         GlassShapes.roundedRect(graphics, x, y - radius * 0.28f, radius * 0.95f, radius * 0.2f, radius * 0.1f, BABY_BLUE);
-    }
-
-    private void renderProfile(GuiGraphicsExtractor graphics) {
-        String username = mc.getUser().getName();
-        int pillWidth = font.width(username) + 36;
-
-        panel(graphics, MARGIN, MARGIN, pillWidth, TOP_BAR_HEIGHT, TOP_BAR_HEIGHT / 2f);
-        if (skin != null) PlayerFaceExtractor.extractRenderState(graphics, skin.get(), MARGIN + 6, MARGIN + 4, 12);
-        graphics.text(font, username, MARGIN + 22, MARGIN + 6, TEXT);
-        GlassShapes.circle(graphics, MARGIN + pillWidth - 8, MARGIN + TOP_BAR_HEIGHT / 2f, 2.5f, ONLINE);
     }
 
     private void renderPlayerCard(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, float frameSeconds) {
@@ -291,7 +275,7 @@ public class AestheticTitleScreen extends Screen {
     @Override
     public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
         if (Config.get().titleScreenCredits.get() && event.button() == MOUSE_BUTTON_LEFT) {
-            if (TitleScreenCredits.onClicked(event.x(), event.y())) return true;
+            if (TitleScreenCredits.onClicked(event.x(), event.y(), CREDITS_TOP)) return true;
         }
 
         return super.mouseClicked(event, doubleClick);
