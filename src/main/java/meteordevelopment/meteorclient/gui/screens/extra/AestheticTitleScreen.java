@@ -5,6 +5,7 @@
 
 package meteordevelopment.meteorclient.gui.screens.extra;
 
+import com.j1mal.meteorminus.background.BackgroundManager;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.gui.GuiThemes;
 import meteordevelopment.meteorclient.gui.tabs.Tabs;
@@ -76,6 +77,8 @@ public class AestheticTitleScreen extends Screen {
 
     public AestheticTitleScreen() {
         super(Component.translatable("narrator.screen.title"));
+
+        BackgroundManager.shuffle();
     }
 
     /** Returns the screen that should be shown in place of the requested one. */
@@ -108,6 +111,8 @@ public class AestheticTitleScreen extends Screen {
 
     @Override
     protected void init() {
+        BackgroundManager.ensureLoaded();
+
         // Looked up on every init so that switching accounts updates the face and preview
         skin = mc.getSkinManager().createLookup(mc.getGameProfile(), false);
         preview = new SpinningSkin(CARD_WIDTH - 8, CARD_HEIGHT - 12, skin);
@@ -220,8 +225,10 @@ public class AestheticTitleScreen extends Screen {
 
     @Override
     public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        extractPanorama(graphics, a);
+        // The GIF has to be drawn after the blur, which starts a new layer and would otherwise hide it
+        if (!BackgroundManager.usesGif()) extractPanorama(graphics, a);
         extractBlurredBackground(graphics);
+        BackgroundManager.renderGif(graphics, width, height);
         graphics.fill(0, 0, width, height, OVERLAY);
     }
 
@@ -269,6 +276,13 @@ public class AestheticTitleScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public void removed() {
+        BackgroundManager.releaseGif();
+
+        super.removed();
     }
 
     @Override

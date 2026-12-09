@@ -5,8 +5,10 @@
 
 package meteordevelopment.meteorclient.systems.extra;
 
+import com.j1mal.meteorminus.background.BackgroundManager;
 import meteordevelopment.meteorclient.gui.screens.extra.AestheticTitleScreen;
 import meteordevelopment.meteorclient.settings.BoolSetting;
+import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.EnumSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -34,6 +36,24 @@ public class MinusAestheticsConfig extends System<MinusAestheticsConfig> {
         .description("Replace the vanilla title screen with the Meteor- one.")
         .defaultValue(true)
         .onChanged(value -> AestheticTitleScreen.refresh())
+        .build()
+    );
+
+    public final Setting<BackgroundManager.Mode> backgroundMode = sgTitleScreen.add(new EnumSetting.Builder<BackgroundManager.Mode>()
+        .name("background-mode")
+        .description("Which backgrounds the Meteor- title screen picks from. Add your own GIFs and panoramas to the meteor-client/backgrounds folder.")
+        .defaultValue(BackgroundManager.Mode.RandomAll)
+        .onChanged(value -> BackgroundManager.reshuffle())
+        .build()
+    );
+
+    public final Setting<Double> gifSpeed = sgTitleScreen.add(new DoubleSetting.Builder()
+        .name("gif-speed")
+        .description("Playback speed of GIF backgrounds.")
+        .defaultValue(0.4)
+        .range(0.1, 2)
+        .sliderRange(0.1, 2)
+        .decimalPlaces(1)
         .build()
     );
 
