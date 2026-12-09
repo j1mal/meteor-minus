@@ -22,6 +22,8 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
@@ -57,7 +59,9 @@ public class AestheticTitleScreen extends Screen {
     private static final int CARD_WIDTH = 68;
     private static final int CARD_HEIGHT = 96;
     private static final int STATUS_HEIGHT = 38;
-    private static final int MAX_EMBLEM_SIZE = 56;
+    private static final Identifier EMBLEM = MeteorClient.identifier("icon-minus.png");
+    private static final int EMBLEM_TEXTURE_SIZE = 128;
+    private static final int MAX_EMBLEM_SIZE = 64;
     private static final int EMBLEM_GAP = 8;
     private static final float DEGREES_PER_SECOND = 40;
 
@@ -250,8 +254,8 @@ public class AestheticTitleScreen extends Screen {
         float y = emblemY + radius;
 
         GlassShapes.circle(graphics, x, y, radius * 1.15f, GlassShapes.withAlpha(BABY_BLUE, 0.08f));
-        GlassShapes.crescent(graphics, x, y, radius, radius * 0.42f, -radius * 0.18f, radius * 0.8f, 0xFFFFFFFF);
-        GlassShapes.roundedRect(graphics, x, y - radius * 0.28f, radius * 0.95f, radius * 0.2f, radius * 0.1f, BABY_BLUE);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, EMBLEM, width / 2 - emblemSize / 2, emblemY, 0, 0,
+            emblemSize, emblemSize, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE, EMBLEM_TEXTURE_SIZE);
     }
 
     private void renderPlayerCard(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, float frameSeconds) {
