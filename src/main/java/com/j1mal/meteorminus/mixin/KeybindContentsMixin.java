@@ -19,17 +19,17 @@ import java.util.Optional;
 @Mixin(KeybindContents.class)
 public abstract class KeybindContentsMixin {
     @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
-    private <T> void meteorMinus$hideMeteorKeybind(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
+    private <T> void meteorMinus$hideProtectedKeybind(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
         KeybindContents self = (KeybindContents) (Object) this;
-        if (MeteorKeyGuard.isActive() && MeteorKeyGuard.isMeteorKey(self.getName())) {
+        if (MeteorKeyGuard.shouldHide(self.getName())) {
             cir.setReturnValue(consumer.accept(self.getName()));
         }
     }
 
     @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
-    private <T> void meteorMinus$hideMeteorKeybindStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
+    private <T> void meteorMinus$hideProtectedKeybindStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
         KeybindContents self = (KeybindContents) (Object) this;
-        if (MeteorKeyGuard.isActive() && MeteorKeyGuard.isMeteorKey(self.getName())) {
+        if (MeteorKeyGuard.shouldHide(self.getName())) {
             cir.setReturnValue(consumer.accept(style, self.getName()));
         }
     }

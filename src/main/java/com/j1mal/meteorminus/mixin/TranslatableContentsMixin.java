@@ -19,17 +19,17 @@ import java.util.Optional;
 @Mixin(TranslatableContents.class)
 public abstract class TranslatableContentsMixin {
     @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
-    private <T> void meteorMinus$hideMeteorKey(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
+    private <T> void meteorMinus$hideProtectedKey(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
         TranslatableContents self = (TranslatableContents) (Object) this;
-        if (MeteorKeyGuard.isActive() && MeteorKeyGuard.isMeteorKey(self.getKey())) {
+        if (MeteorKeyGuard.shouldHide(self.getKey())) {
             cir.setReturnValue(consumer.accept(meteorMinus$untranslated(self)));
         }
     }
 
     @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
-    private <T> void meteorMinus$hideMeteorKeyStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
+    private <T> void meteorMinus$hideProtectedKeyStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
         TranslatableContents self = (TranslatableContents) (Object) this;
-        if (MeteorKeyGuard.isActive() && MeteorKeyGuard.isMeteorKey(self.getKey())) {
+        if (MeteorKeyGuard.shouldHide(self.getKey())) {
             cir.setReturnValue(consumer.accept(style, meteorMinus$untranslated(self)));
         }
     }
