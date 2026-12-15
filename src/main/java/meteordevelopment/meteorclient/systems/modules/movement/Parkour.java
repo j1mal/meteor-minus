@@ -7,6 +7,9 @@ package meteordevelopment.meteorclient.systems.modules.movement;
 
 import com.google.common.collect.Streams;
 import meteordevelopment.meteorclient.events.world.TickEvent;
+// [Meteor-] start
+import meteordevelopment.meteorclient.mixin.LivingEntityAccessor;
+// [Meteor-] end
 import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -48,5 +51,8 @@ public class Parkour extends Module {
         if (blockCollisions.findAny().isPresent()) return;
 
         mc.player.jumpFromGround();
+        // [Meteor-] start
+        ((LivingEntityAccessor) mc.player).meteor$setJumpCooldown(10);
+        // [Meteor-] end
     }
 }

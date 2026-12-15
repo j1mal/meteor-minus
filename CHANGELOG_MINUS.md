@@ -27,6 +27,7 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6808 | TAB switches focus instead of binding; Caps/Num Lock treated as held modifiers | FIXED | Key presses are swallowed while a keybind widget or module bind is listening (binding happens on release), so TAB no longer moves focus and ESC no longer closes the screen mid-bind. The Caps/Num Lock part was already resolved: `Keybind.Modifier` only tracks Ctrl/Super/Alt/Shift. |
 | issue 6834 | NoFall disconnects in singleplayer when switching to survival mid-air | SKIPPED | Not reproduced in 26.3 singleplayer with Packet and Place (water bucket) modes: fell ~150 blocks, no damage, no disconnect. AirPlace and NoGround modes not tested. |
 | issue 6811 | Invalid move player packet received | SKIPPED | Report does not name the module or settings used; vanilla sends this for non-finite move packets. Normal walking with NoFall (Packet) in 26.3 singleplayer did not trigger it. |
+| issue 6105 | Parkour adds a speed boost when jumping manually at the same time | FIXED | After its edge jump Parkour now sets the vanilla 10-tick jump cooldown (as `LivingEntity.aiStep` does), so a manual jump on the next tick no longer triggers a second `jumpFromGround` with its sprint boost. |
 
 ## Features
 
@@ -154,7 +155,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6124 | If Velocity Have viaversion and viabackward backend have plugin gri... | SKIPPED | Server/anticheat specific (ViaVersion); needs reproduction on that server. |
 | issue 6121 | fixing AutoEat cycle during hunger-regen | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6119 | Capslock | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6105 | Bug "Parkour" module adding a speed boost when manually jumping at... | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6104 | Suggestion Nuker breaking seeds and fully grown wheat crops. | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6103 | Suggestion Allow ordering account switcher accounts | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6099 | Suggestion Separate proxy to diff servers | SKIPPED | Out of scope: targets Hypixel. |
