@@ -39,6 +39,9 @@ public class InvUtils {
     }
 
     public static boolean testInMainHand(Predicate<ItemStack> predicate) {
+        // [Meteor-] start
+        if (mc.player == null) return false;
+        // [Meteor-] end
         return predicate.test(mc.player.getMainHandItem());
     }
 
@@ -47,6 +50,9 @@ public class InvUtils {
     }
 
     public static boolean testInOffHand(Predicate<ItemStack> predicate) {
+        // [Meteor-] start
+        if (mc.player == null) return false;
+        // [Meteor-] end
         return predicate.test(mc.player.getOffhandItem());
     }
 
@@ -63,6 +69,9 @@ public class InvUtils {
     }
 
     public static boolean testInHotbar(Predicate<ItemStack> predicate) {
+        // [Meteor-] start
+        if (mc.player == null) return false;
+        // [Meteor-] end
         if (testInHands(predicate)) return true;
 
         for (int i = SlotUtils.HOTBAR_START; i <= SlotUtils.HOTBAR_END; i++) {
