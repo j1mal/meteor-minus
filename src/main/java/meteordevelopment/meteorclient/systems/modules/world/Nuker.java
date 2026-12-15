@@ -41,6 +41,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+// [Meteor-] start
+import java.util.Collections;
+// [Meteor-] end
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -289,6 +292,15 @@ public class Nuker extends Module {
     private final List<BlockPos> blocks = new ArrayList<>();
     private final Set<BlockPos> interacted = new ObjectOpenHashSet<>();
 
+    // [Meteor-] start
+    private static final int PARTIAL_SORT_LIMIT = 8;
+
+    private double sortX, sortY, sortZ;
+    private final Comparator<BlockPos> topDownComparator = (a, b) -> Integer.compare(b.getY(), a.getY());
+    private final Comparator<BlockPos> closestComparator = Comparator.comparingDouble(this::sortDistance);
+    private final Comparator<BlockPos> furthestComparator = closestComparator.reversed();
+    // [Meteor-] end
+
     private boolean firstBlock;
     private final BlockPos.MutableBlockPos lastBlockPos = new BlockPos.MutableBlockPos();
 
@@ -455,11 +467,19 @@ public class Nuker extends Module {
 
         // Break block if found
         BlockIterator.after(() -> {
-            // Sort blocks
-            if (sortMode.get() == SortMode.TopDown)
-                blocks.sort(Comparator.comparingDouble(value -> -value.getY()));
-            else if (sortMode.get() != SortMode.None)
-                blocks.sort(Comparator.comparingDouble(value -> Utils.squaredDistance(pX, pY, pZ, value.getX() + 0.5, value.getY() + 0.5, value.getZ() + 0.5) * (sortMode.get() == SortMode.Closest ? 1 : -1)));
+            // [Meteor-] start
+            sortX = pX;
+            sortY = pY;
+            sortZ = pZ;
+
+            switch (sortMode.get()) {
+                case TopDown -> sortBlocks(topDownComparator);
+                case Closest -> sortBlocks(closestComparator);
+                case Furthest -> sortBlocks(furthestComparator);
+                default -> {
+                }
+            }
+            // [Meteor-] end
 
             // Check if some block was found
             if (blocks.isEmpty()) {
@@ -562,6 +582,33 @@ public class Nuker extends Module {
     private void onBlockBreakingCooldown(BlockBreakingCooldownEvent event) {
         event.cooldown = 0;
     }
+
+    // [Meteor-] start
+    private double sortDistance(BlockPos pos) {
+        return Utils.squaredDistance(sortX, sortY, sortZ, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+    }
+
+    private void sortBlocks(Comparator<BlockPos> comparator) {
+        int size = blocks.size();
+        int needed = Math.min(maxBlocksPerTick.get(), size);
+
+        // Only the first max-blocks-per-tick entries are ever used, so a partial selection is enough when that is small
+        if (needed > PARTIAL_SORT_LIMIT) {
+            blocks.sort(comparator);
+            return;
+        }
+
+        for (int i = 0; i < needed; i++) {
+            int best = i;
+
+            for (int j = i + 1; j < size; j++) {
+                if (comparator.compare(blocks.get(j), blocks.get(best)) < 0) best = j;
+            }
+
+            if (best != i) Collections.swap(blocks, i, best);
+        }
+    }
+    // [Meteor-] end
 
     public enum Mode {
         All,

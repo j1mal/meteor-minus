@@ -17,5 +17,7 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6865 | Freecam treats mouse side buttons as movement | SKIPPED | Not reproducible from code: mouse button indices (0-15) cannot match default keyboard movement bindings (codes >= 65). Needs hardware reproduction with the reporter's bindings. |
 | issue 6838 | Account for cobwebs in AutoTool | IMPLEMENTED | Swords are now scored for cobwebs and bamboo (previously `isTool` rejected every sword, so the existing bamboo sword bonus never applied); shears already qualified. |
 | issue 6730 | AutoReplenish crashes when replenishing named items | FIXED | When no compatible stack is found (e.g. differently named items that cannot combine) the module no longer issues a move from slot `-1` into the selected slot. |
+| issue 6335 | Waypoints deleted on restart after closing with X on a server | SKIPPED | Requires external server reproduction. On 26.3 `exitWorldAndClose` only calls `ClientLevel.disconnect` (no `GameLeftEvent` clear), the shutdown-hook save writes the intact list, and system saves are atomic (temp file + move); no wiping path found. |
+| issue 6610 | Nuker fully sorts all found blocks every tick | FIXED | Comparators are cached fields (no per-tick lambda allocation) and, since only the first `max-blocks-per-tick` entries are used, a partial selection replaces the full sort when that value is small. |
 
 ## Features
