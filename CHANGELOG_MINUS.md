@@ -19,5 +19,9 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6730 | AutoReplenish crashes when replenishing named items | FIXED | When no compatible stack is found (e.g. differently named items that cannot combine) the module no longer issues a move from slot `-1` into the selected slot. |
 | issue 6335 | Waypoints deleted on restart after closing with X on a server | SKIPPED | Requires external server reproduction. On 26.3 `exitWorldAndClose` only calls `ClientLevel.disconnect` (no `GameLeftEvent` clear), the shutdown-hook save writes the intact list, and system saves are atomic (temp file + move); no wiping path found. |
 | issue 6610 | Nuker fully sorts all found blocks every tick | FIXED | Comparators are cached fields (no per-tick lambda allocation) and, since only the first `max-blocks-per-tick` entries are used, a partial selection replaces the full sort when that value is small. |
+| issue 6762 | ESP Shader rendering gated by vanilla outlines (Glow) | FIXED | Already fixed upstream (commit 81448b4b2): `executeOutline` treats the outline flag as set while a Meteor framebuffer is pushed. |
+| issue 6005 | KillAura calculates distance to the entity incorrectly | FIXED | Already present: `entityCheck` measures range to the closest point of the target hitbox. |
+| issue 6072 | AntiAfk Spin closes inventory while crafting | SKIPPED | Not reproducible in 26.3 singleplayer: with Spin (Server) active the 2x2 crafting grid stays open and usable. Likely a server-side anticheat closing containers on rotation packets. |
+| issue 3963 | Waypoint "Set Here" ignores the player's dimension | FIXED | When a waypoint location is set to the player's current block (what "Set Here" does), its dimension is updated to the player's dimension. Saved dimensions still win on load. |
 
 ## Features
