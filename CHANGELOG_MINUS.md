@@ -36,6 +36,11 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6382 | Stash finder picks random points in the air | SKIPPED | Intended behaviour: StashFinder reports the chunk (centre X/Z) and draws its tracer at eye height; the chunk screen lists the containers it counted. |
 | issue 6819 | Flight (Velocity) camera shake | FIXED | While hovering with fall distance >= 3, the anti-kick nudges yaw by 1 degree each tick and restores it after the tick, but `yRotO` kept the nudged value, so the camera interpolated across it every frame. The restore now resets `yRotO` too. Measured in-game (max per-frame view yaw offset): 1.0 degree before, 0.000 after with the nudge running 20 times a second. |
 | issue 4609 | Auto Breed not working in Multiplayer since 1.20.5/6 | SKIPPED | Report says item tags are missing client-side on a server. Singleplayer receives tags through the same `ClientboundUpdateTagsPacket` and AutoBreed works there (verified with allays in this fork); needs reproduction on the reporter's server software. |
+| issue 6402 | Unable to change the input method in any Meteor input field | FIXED | Already fixed upstream in the 26.3 update: `WidgetScreen.init` starts SDL text input for Meteor screens. Verified in-game: `SDL_TextInputActive` is true while typing in the ClickGUI search box and false after the screen closes. |
+| issue 4064 | CPS Counter detects attacks instead of mouse clicks | SKIPPED | `CPSUtils` is fed from `Minecraft.startAttack`, which vanilla calls once per attack-key press, including misses, so in-game left clicks are already counted. Counting right clicks or clicks inside screens would be a new feature. |
+| issue 6206 | game crashed | SKIPPED | `NoClassDefFoundError` for a Starscript class after installing a third-party addon built against a different Meteor version; addon compatibility, not a client bug. |
+| issue 6208 | Randomly crashing without any error in log | SKIPPED | Freeze on disconnect with no log or crash report (1.21.11); nothing to act on. |
+| issue 6545 | Elytra fly / boost crash with exit code -1 | SKIPPED | Exit code -1 with no crash report or log; insufficient information. |
 
 ## Features
 
@@ -81,7 +86,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6553 | Cheat | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6552 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6548 | Optimizing InfiniteElytraFly (Pitch40) | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6545 | (untitled) | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6544 | Comprehensive break down + improvements Unowned shared state in Tim... | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6538 | Randomly hangs graphics driver | SKIPPED | Third-party mod/client interaction (Sodium); needs reproduction with that mod installed. |
 | issue 6537 | BetterToolTips: Add option to visually differentiate hidden item at... | SKIPPED | Feature request; not implemented in this pass. |
@@ -106,7 +110,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6444 | Suggestion Reach Through Walls | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6421 | Flashing and not work xray with mod Exordium | SKIPPED | Third-party mod/client interaction (Exordium); needs reproduction with that mod installed. |
 | issue 6413 | ExploitPreventer integration | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6402 | Unable to change the input method in any Meteor's input field | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6381 | Suggestion NoFall Additional Option | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6374 | fix gui scale | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6373 | Blink: cancel on action | SKIPPED | Feature request; not implemented in this pass. |
@@ -136,9 +139,7 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6220 | Suggestion Auto walk can disable sprinting | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6216 | Feature Request Support for refresh tokens | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6211 | (untitled) | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
-| issue 6208 | Randomly crashing without any error in log | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6207 | Shader Chams | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6206 | game crashd Bug | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6199 | Meteor randomly broke | SKIPPED | Reported on Minecraft 1.21.5; needs re-verification on 26.3. |
 | issue 6192 | Swarm Optimization | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6188 | Tracers Dissapearing | SKIPPED | Reported on Minecraft 1.21.4; needs re-verification on 26.3. |
@@ -396,7 +397,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 4077 | Range slider/input to limit the range of BlockESP | SKIPPED | Out of scope: targets 2b2t. |
 | issue 4069 | Auto jump auto walk combo | SKIPPED | Server/anticheat specific (2b2t); needs reproduction on that server. |
 | issue 4066 | (untitled) | SKIPPED | Reported on Minecraft 1.16.1; needs re-verification on 26.3. |
-| issue 4064 | CPS Counter currently detects Attack Event instead of MouseEvent | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 4050 | A Documentation Page for Meteor Commands, along with a syntax descr... | SKIPPED | Feature request; not implemented in this pass. |
 | issue 4048 | Documentation Edits | SKIPPED | Feature request; not implemented in this pass. |
 | issue 4041 | Infinite loop with "Auto eat" and "Auto fish" modules | SKIPPED | Third-party mod/client interaction (Baritone); needs reproduction with that mod installed. |
