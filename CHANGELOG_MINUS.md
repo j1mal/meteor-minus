@@ -12,5 +12,9 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6360 | NPE: cannot assign `rotation` because `this.triangle` is null | FIXED | Window header render no longer dereferences the collapse triangle when header init did not complete. |
 | issue 6599 | Player null check lost (AirPlace crash) | FIXED | `InvUtils.testInMainHand/OffHand/Hotbar` return false when `mc.player` is null (e.g. during server reconfiguration). |
 | issue 6766 | WTextBox requires clearing before replacing numbers with `.` or `-` | FIXED | Typed characters are filtered against the text with the selection removed and the cursor at the selection start, so a selected value can be replaced by `.`/`-`. |
+| issue 6710 | Angry Enderman treated as passive mob | SKIPPED | Not reproducible from code: vanilla 26.3 `EnderMan.setTarget` sets `DATA_CREEPY` whenever a target exists, which is exactly what KillAura checks via `isCreepy()`. Likely server/plugin specific. |
+| issue 6490 | NoInteract does not block armor stand interaction | FIXED | Resolved on 26.3 without code changes: vanilla merged the separate `interactAt` path (used by armor stands) into `MultiPlayerGameMode.interact`, which Meteor already cancels. |
+| issue 6865 | Freecam treats mouse side buttons as movement | SKIPPED | Not reproducible from code: mouse button indices (0-15) cannot match default keyboard movement bindings (codes >= 65). Needs hardware reproduction with the reporter's bindings. |
+| issue 6838 | Account for cobwebs in AutoTool | IMPLEMENTED | Swords are now scored for cobwebs and bamboo (previously `isTool` rejected every sword, so the existing bamboo sword bonus never applied); shears already qualified. |
 
 ## Features
