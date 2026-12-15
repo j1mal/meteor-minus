@@ -15,6 +15,9 @@ import meteordevelopment.meteorclient.systems.modules.player.AntiHunger;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+// [Meteor-] start
+import net.minecraft.world.entity.ai.attributes.Attributes;
+// [Meteor-] end
 import net.minecraft.world.phys.Vec3;
 
 public class DamageCommand extends Command {
@@ -48,12 +51,11 @@ public class DamageCommand extends Command {
 
         Vec3 pos = mc.player.position();
 
-        for (int i = 0; i < 80; i++) {
-            sendPositionPacket(pos.x, pos.y + amount + 2.1, pos.z, false);
-            sendPositionPacket(pos.x, pos.y + 0.05, pos.z, false);
-        }
-
+        // [Meteor-] start
+        sendPositionPacket(pos.x, pos.y + amount + mc.player.getAttributeValue(Attributes.SAFE_FALL_DISTANCE), pos.z, false);
+        sendPositionPacket(pos.x, pos.y, pos.z, false);
         sendPositionPacket(pos.x, pos.y, pos.z, true);
+        // [Meteor-] end
 
         if (noFall) Modules.get().get(NoFall.class).toggle();
         if (antiHunger) Modules.get().get(AntiHunger.class).toggle();
