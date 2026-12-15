@@ -34,6 +34,8 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6733 | Kicked for invalid player movement with Criticals Packet on smash attacks | FIXED | Same 26.3 cause as issue 6811 (several position packets in one tick); covered by `MovePacketGuard`. Not separately tested with a mace. |
 | issue 6616 | Excavator is broken | SKIPPED | Reporter retracted it as user error. |
 | issue 6382 | Stash finder picks random points in the air | SKIPPED | Intended behaviour: StashFinder reports the chunk (centre X/Z) and draws its tracer at eye height; the chunk screen lists the containers it counted. |
+| issue 6819 | Flight (Velocity) camera shake | FIXED | While hovering with fall distance >= 3, the anti-kick nudges yaw by 1 degree each tick and restores it after the tick, but `yRotO` kept the nudged value, so the camera interpolated across it every frame. The restore now resets `yRotO` too. Measured in-game (max per-frame view yaw offset): 1.0 degree before, 0.000 after with the nudge running 20 times a second. |
+| issue 4609 | Auto Breed not working in Multiplayer since 1.20.5/6 | SKIPPED | Report says item tags are missing client-side on a server. Singleplayer receives tags through the same `ClientboundUpdateTagsPacket` and AutoBreed works there (verified with allays in this fork); needs reproduction on the reporter's server software. |
 
 ## Features
 
@@ -49,7 +51,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6864 | suggestion add pearl catch | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6859 | Auto pearl module | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6858 | Mace aura | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6819 | Flight (Velocity) camera shake | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6815 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6805 | Features and GUI | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6795 | Suggestion Projectile blocker | SKIPPED | Feature request; not implemented in this pass. |
@@ -338,7 +339,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 4635 | Baritone BlockList Settings Not Saving | SKIPPED | Third-party mod/client interaction (Baritone); needs reproduction with that mod installed. |
 | issue 4632 | Packet auto breed | SKIPPED | Feature request; not implemented in this pass. |
 | issue 4630 | AutoWalk Module addition | SKIPPED | Feature request; not implemented in this pass. |
-| issue 4609 | Auto Breed not working in Multiplayer since 1.20.5/6 | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 4608 | Sound ESP | SKIPPED | Out of scope: requests a bypass/exploit. |
 | issue 4591 | Bug Esp bug 1.20.4 normal minecraft | SKIPPED | Reported on Minecraft 1.20.4; needs re-verification on 26.3. |
 | issue 4571 | Crash on Launch (Mixin) | SKIPPED | Reported on Minecraft 1.20.4; needs re-verification on 26.3. |

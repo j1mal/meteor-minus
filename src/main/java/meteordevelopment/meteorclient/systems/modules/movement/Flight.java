@@ -149,7 +149,12 @@ public class Flight extends Module {
             if (shouldReturn) return;
         }
 
-        if (mc.player.getYRot() != lastYaw) mc.player.setYRot(lastYaw);
+        // [Meteor-] start
+        if (mc.player.getYRot() != lastYaw) {
+            mc.player.setYRot(lastYaw);
+            mc.player.yRotO = lastYaw;
+        }
+        // [Meteor-] end
 
         switch (mode.get()) {
             case Velocity -> {
