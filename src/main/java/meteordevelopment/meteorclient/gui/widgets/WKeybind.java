@@ -38,6 +38,12 @@ public class WKeybind extends WHorizontalList {
         refreshLabel();
     }
 
+    // [Meteor-] start
+    public boolean isListening() {
+        return listening;
+    }
+    // [Meteor-] end
+
     public boolean onClear() {
         if (listening) {
             keybind.reset();

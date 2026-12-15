@@ -24,5 +24,6 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6072 | AntiAfk Spin closes inventory while crafting | SKIPPED | Not reproducible in 26.3 singleplayer: with Spin (Server) active the 2x2 crafting grid stays open and usable. Likely a server-side anticheat closing containers on rotation packets. |
 | issue 3963 | Waypoint "Set Here" ignores the player's dimension | FIXED | When a waypoint location is set to the player's current block (what "Set Here" does), its dimension is updated to the player's dimension. Saved dimensions still win on load. |
 | issue 6700 | Better Beacons disconnects when selecting an unavailable effect | FIXED | New `block-invalid` setting (default on) cancels set-beacon packets that fail vanilla `BeaconBlockEntity.validateEffects` for the beacon's level and reports an error instead of getting disconnected. |
+| issue 6808 | TAB switches focus instead of binding; Caps/Num Lock treated as held modifiers | FIXED | Key presses are swallowed while a keybind widget or module bind is listening (binding happens on release), so TAB no longer moves focus and ESC no longer closes the screen mid-bind. The Caps/Num Lock part was already resolved: `Keybind.Modifier` only tracks Ctrl/Super/Alt/Shift. |
 
 ## Features

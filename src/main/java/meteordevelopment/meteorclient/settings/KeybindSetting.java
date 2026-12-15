@@ -35,6 +35,9 @@ public class KeybindSetting extends Setting<Keybind> {
         if (event.action == KeyAction.Press && event.key() == InputConstants.KEY_ESCAPE && widget.onClear()) event.cancel();
         else if (event.action == KeyAction.Release && widget.onAction(true, event.key(), event.modifiers()))
             event.cancel();
+        // [Meteor-] start
+        else if (event.action != KeyAction.Release && widget.isListening()) event.cancel();
+        // [Meteor-] end
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
