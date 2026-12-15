@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AbstractClientPlayerCapeMixin",
-    "GuiTitleScreenMixin"
+    "GuiTitleScreenMixin",
+    "KeybindContentsMixin",
+    "TranslatableContentsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
