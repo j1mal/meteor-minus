@@ -559,19 +559,27 @@ public abstract class WTextBox extends WWidget {
     public boolean onCharTyped(CharacterEvent input) {
         if (!focused) return false;
 
-        if (filter.filter(text, input.codepoint())) {
-            clearSelection();
+        // [Meteor-] start
+        boolean hasSelection = selectionStart != selectionEnd;
+        String filterText = hasSelection ? text.substring(0, selectionStart) + text.substring(selectionEnd) : text;
+        int prevCursor = cursor;
+        if (hasSelection) cursor = selectionStart;
 
-            text = text.substring(0, cursor) + input.codepointAsString() + text.substring(cursor);
-
-            cursor++;
-            resetSelection();
-
-            runAction();
-            return true;
+        if (!filter.filter(filterText, input.codepoint())) {
+            cursor = prevCursor;
+            return false;
         }
+        // [Meteor-] end
 
-        return false;
+        clearSelection();
+
+        text = text.substring(0, cursor) + input.codepointAsString() + text.substring(cursor);
+
+        cursor++;
+        resetSelection();
+
+        runAction();
+        return true;
     }
 
     @Override
