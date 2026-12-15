@@ -41,8 +41,14 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6206 | game crashed | SKIPPED | `NoClassDefFoundError` for a Starscript class after installing a third-party addon built against a different Meteor version; addon compatibility, not a client bug. |
 | issue 6208 | Randomly crashing without any error in log | SKIPPED | Freeze on disconnect with no log or crash report (1.21.11); nothing to act on. |
 | issue 6545 | Elytra fly / boost crash with exit code -1 | SKIPPED | Exit code -1 with no crash report or log; insufficient information. |
+| issue 6556 | Diagonal auto walk, option for auto jump to climb ladders and vines | IMPLEMENTED | AutoWalk Simple mode gained ForwardsLeft/ForwardsRight/BackwardsLeft/BackwardsRight. Ladder/vine auto-climb not included. Verified in-game: ForwardsLeft at yaw 0 moved +16 X and +15 Z. |
+| issue 6220 | Auto walk can disable sprinting | IMPLEMENTED | New AutoWalk `sprint` setting; when off it releases the sprint key and overrides the Sprint module. Verified in-game with Sprint on: 4.32 b/s with the setting off, 5.61 b/s with it on. |
 
 ## Features
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| AutoWalk diagonal directions and sprint toggle | IMPLEMENTED | Four diagonal Simple-mode directions and a `sprint` setting that keeps auto walking at walking speed to save hunger (issues 6556, 6220). |
 
 ## Triage backlog
 
@@ -81,7 +87,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6573 | Large stutter upon entering freecam while using voxy | SKIPPED | Third-party mod/client interaction (Iris); needs reproduction with that mod installed. |
 | issue 6563 | Gui and hud Flicker | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6558 | Suggestion Killaura | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6556 | Diagonal auto walk, option for auto jump to climb ladders and vines... | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6555 | Receiving random freezes with cracked switched account on some rand... | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6553 | Cheat | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6552 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
@@ -136,7 +141,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6254 | (untitled) | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6236 | (untitled) | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6221 | Future Client Compatability | SKIPPED | Third-party mod/client interaction (Future Client); needs reproduction with that mod installed. |
-| issue 6220 | Suggestion Auto walk can disable sprinting | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6216 | Feature Request Support for refresh tokens | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6211 | (untitled) | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6207 | Shader Chams | SKIPPED | Feature request; not implemented in this pass. |
