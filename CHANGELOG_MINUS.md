@@ -26,9 +26,10 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6700 | Better Beacons disconnects when selecting an unavailable effect | FIXED | New `block-invalid` setting (default on) cancels set-beacon packets that fail vanilla `BeaconBlockEntity.validateEffects` for the beacon's level and reports an error instead of getting disconnected. |
 | issue 6808 | TAB switches focus instead of binding; Caps/Num Lock treated as held modifiers | FIXED | Key presses are swallowed while a keybind widget or module bind is listening (binding happens on release), so TAB no longer moves focus and ESC no longer closes the screen mid-bind. The Caps/Num Lock part was already resolved: `Keybind.Modifier` only tracks Ctrl/Super/Alt/Shift. |
 | issue 6834 | NoFall disconnects in singleplayer when switching to survival mid-air | SKIPPED | Not reproduced in 26.3 singleplayer with Packet and Place (water bucket) modes: fell ~150 blocks, no damage, no disconnect. AirPlace and NoGround modes not tested. |
-| issue 6811 | Invalid move player packet received | SKIPPED | Report does not name the module or settings used; vanilla sends this for non-finite move packets. Normal walking with NoFall (Packet) in 26.3 singleplayer did not trigger it. |
 | issue 6105 | Parkour adds a speed boost when jumping manually at the same time | FIXED | After its edge jump Parkour now sets the vanilla 10-tick jump cooldown (as `LivingEntity.aiStep` does), so a manual jump on the next tick no longer triggers a second `jumpFromGround` with its sprint boost. |
 | issue 6273 | Auto Walk not turning on | FIXED | Baritone is not bundled, so the default Smart mode disabled itself on the first tick with only an info line. Without Baritone, Smart mode now warns once and walks forwards like Simple mode. |
+| issue 6506 | Elytra causes damage with No Fall | SKIPPED | Not reproduced in 26.3 singleplayer: NoFall Packet, glided from y 300, swapped to a diamond chestplate mid-air (confirmed with `/data get`), landed at full health on unmodified master. |
+| issue 6811 | Invalid move player packet received | FIXED | 26.3 servers disconnect a client that sends two position move packets before a `ServerboundClientTickEndPacket`; Criticals (Packet), Burrow, ClickTP, `.damage` and NoFall reset packets can do this. New `MovePacketGuard` sends a tick end between them (timer-style anticheats may count the extra ticks). `.damage` also rewritten as one climb and drop, since 26.3 resets fall distance on upward moves. Verified in-game: `.damage 3` kicked on master; with the fix `.damage 3` and `.damage 5` took health 20 to 17 to 12 with no kick. |
 
 ## Features
 
@@ -89,7 +90,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6519 | everything starting to float | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6513 | Allow sprinting to start when "No Slow" module is in effect | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6507 | Unequip Elytra to cancel kinetic energy damage | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6506 | Bug Elytra causes damage with No Fall | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6499 | Entity fly stopped working on 6b6t | SKIPPED | Server/anticheat specific (6b6t); needs reproduction on that server. |
 | issue 6494 | random delay | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6482 | Suggestion on mace pvp | SKIPPED | Feature request; not implemented in this pass. |
