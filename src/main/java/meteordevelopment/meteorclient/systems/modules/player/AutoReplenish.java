@@ -150,6 +150,10 @@ public class AutoReplenish extends Module {
             fromSlot = findItem(prevStack, slot, 1, false);
         }
 
+        // [Meteor-] start
+        if (fromSlot == -1) return;
+        // [Meteor-] end
+
         // eliminate occasional loops when moving items from hotbar to itself
         if (fromSlot == mc.player.getInventory().getSelectedSlot() || fromSlot == SlotUtils.OFFHAND) return;
         if (fromSlot < 9 && fromSlot < slot && slot != mc.player.getInventory().getSelectedSlot() && slot != SlotUtils.OFFHAND)
