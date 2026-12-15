@@ -196,7 +196,10 @@ public class AutoTool extends Module {
     }
 
     public static double getScore(ItemStack itemStack, BlockState state, boolean silkTouchEnderChest, boolean fortuneOre, EnchantPreference enchantPreference, Predicate<ItemStack> good) {
-        if (!good.test(itemStack) || !isTool(itemStack)) return -1;
+        // [Meteor-] start
+        boolean swordBlock = itemStack.is(ItemTags.SWORDS) && (state.is(Blocks.COBWEB) || state.getBlock() instanceof BambooStalkBlock || state.getBlock() instanceof BambooSaplingBlock);
+        if (!good.test(itemStack) || !(isTool(itemStack) || swordBlock)) return -1;
+        // [Meteor-] end
         if (!itemStack.isCorrectToolForDrops(state) &&
             !(itemStack.is(ItemTags.SWORDS) && (state.getBlock() instanceof BambooStalkBlock || state.getBlock() instanceof BambooSaplingBlock)) &&
             !(itemStack.getItem() instanceof ShearsItem && state.getBlock() instanceof LeavesBlock || state.is(BlockTags.WOOL)))
