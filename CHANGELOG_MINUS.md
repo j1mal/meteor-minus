@@ -30,6 +30,10 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6273 | Auto Walk not turning on | FIXED | Baritone is not bundled, so the default Smart mode disabled itself on the first tick with only an info line. Without Baritone, Smart mode now warns once and walks forwards like Simple mode. |
 | issue 6506 | Elytra causes damage with No Fall | SKIPPED | Not reproduced in 26.3 singleplayer: NoFall Packet, glided from y 300, swapped to a diamond chestplate mid-air (confirmed with `/data get`), landed at full health on unmodified master. |
 | issue 6811 | Invalid move player packet received | FIXED | 26.3 servers disconnect a client that sends two position move packets before a `ServerboundClientTickEndPacket`; Criticals (Packet), Burrow, ClickTP, `.damage` and NoFall reset packets can do this. New `MovePacketGuard` sends a tick end between them (timer-style anticheats may count the extra ticks). `.damage` also rewritten as one climb and drop, since 26.3 resets fall distance on upward moves. Verified in-game: `.damage 3` kicked on master; with the fix `.damage 3` and `.damage 5` took health 20 to 17 to 12 with no kick. |
+| issue 5638 | AutoBreed Allay Issue | FIXED | Allays are not `Animal`s, so AutoBreed skipped them even when selected. It now feeds an amethyst shard to selected allays that are dancing and off duplication cooldown (synced `DATA_CAN_DUPLICATE`), so it never hands a shard to an allay that would just take it. Verified in-game: 1 allay became 2 using exactly one shard, then no further interactions during cooldown. |
+| issue 6733 | Kicked for invalid player movement with Criticals Packet on smash attacks | FIXED | Same 26.3 cause as issue 6811 (several position packets in one tick); covered by `MovePacketGuard`. Not separately tested with a mace. |
+| issue 6616 | Excavator is broken | SKIPPED | Reporter retracted it as user error. |
+| issue 6382 | Stash finder picks random points in the air | SKIPPED | Intended behaviour: StashFinder reports the chunk (centre X/Z) and draws its tracer at eye height; the chunk screen lists the containers it counted. |
 
 ## Features
 
@@ -58,7 +62,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6763 | Conflict with "Rinku" | SKIPPED | Third-party mod/client interaction (Rinku); needs reproduction with that mod installed. |
 | issue 6754 | (untitled) | SKIPPED | Third-party mod/client interaction (SuperMartijn642 Core Lib); needs reproduction with that mod installed. |
 | issue 6745 | Use ghost blocks to double jump in servers with anti cheat | SKIPPED | Out of scope: requests a bypass/exploit. |
-| issue 6733 | bug when I try to hit a player (26.3) | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6709 | crashes while using excavator | SKIPPED | Third-party mod/client interaction (Baritone); needs reproduction with that mod installed. |
 | issue 6702 | just some quick notes i jotted down on things i think would improve... | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6697 | Anchor aura bug | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
@@ -66,7 +69,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6664 | Note Bot sound update | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6619 | break 3x3x3 suggestion | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6618 | Module "Blur" crash with Vulkan Graphics API | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
-| issue 6616 | Excavator is broken | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6605 | Auto tool supporting swords / axes for combat | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6589 | Buggy flight. | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6581 | auto schematic for 26.2 | SKIPPED | Feature request; not implemented in this pass. |
@@ -104,7 +106,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6421 | Flashing and not work xray with mod Exordium | SKIPPED | Third-party mod/client interaction (Exordium); needs reproduction with that mod installed. |
 | issue 6413 | ExploitPreventer integration | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6402 | Unable to change the input method in any Meteor's input field | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
-| issue 6382 | Stash finder picks random points in the air | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 6381 | Suggestion NoFall Additional Option | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6374 | fix gui scale | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6373 | Blink: cancel on action | SKIPPED | Feature request; not implemented in this pass. |
@@ -218,7 +219,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 5668 | give command bug | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 5652 | Player Finder based on 1.21.8 player compass. | SKIPPED | Feature request; not implemented in this pass. |
 | issue 5641 | (untitled) | SKIPPED | Insufficient information: report is empty or marked incomplete upstream. |
-| issue 5638 | AutoBreed Allay Issue | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 5620 | Nofall + Vclip doesn't work | SKIPPED | Reported on Minecraft 1.21.8; needs re-verification on 26.3. |
 | issue 5619 | Break 2 Blocks at the Same time with Packet Mine | SKIPPED | Feature request; not implemented in this pass. |
 | issue 5609 | add regex to Notifier | SKIPPED | Feature request; not implemented in this pass. |
