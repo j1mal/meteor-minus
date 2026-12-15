@@ -23,5 +23,6 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6005 | KillAura calculates distance to the entity incorrectly | FIXED | Already present: `entityCheck` measures range to the closest point of the target hitbox. |
 | issue 6072 | AntiAfk Spin closes inventory while crafting | SKIPPED | Not reproducible in 26.3 singleplayer: with Spin (Server) active the 2x2 crafting grid stays open and usable. Likely a server-side anticheat closing containers on rotation packets. |
 | issue 3963 | Waypoint "Set Here" ignores the player's dimension | FIXED | When a waypoint location is set to the player's current block (what "Set Here" does), its dimension is updated to the player's dimension. Saved dimensions still win on load. |
+| issue 6700 | Better Beacons disconnects when selecting an unavailable effect | FIXED | New `block-invalid` setting (default on) cancels set-beacon packets that fail vanilla `BeaconBlockEntity.validateEffects` for the beacon's level and reports an error instead of getting disconnected. |
 
 ## Features
