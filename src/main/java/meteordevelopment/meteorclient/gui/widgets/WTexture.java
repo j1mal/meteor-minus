@@ -28,6 +28,9 @@ public class WTexture extends WWidget {
 
     @Override
     protected void onRender(GuiRenderer renderer, double mouseX, double mouseY, double delta) {
+        // [Meteor-] start
+        if (texture == null) return;
+        // [Meteor-] end
         renderer.texture(x, y, super.width, super.height, rotation, texture);
     }
 }
