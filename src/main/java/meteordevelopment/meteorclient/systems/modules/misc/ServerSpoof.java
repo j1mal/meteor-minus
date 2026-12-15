@@ -122,13 +122,19 @@ public class ServerSpoof extends Module {
         msg = Component.literal("This server has ");
         msg.append(packet.required() ? "a required " : "an optional ").append("resource pack. ");
 
-        MutableComponent link = Component.literal("[Open URL]");
-        link.setStyle(link.getStyle()
-            .withColor(ChatFormatting.BLUE)
-            .withUnderlined(true)
-            .withClickEvent(new ClickEvent.OpenUrl(URI.create(packet.url())))
-            .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to open the pack url")))
-        );
+        // [Meteor-] start
+        if (getParsedResourcePackUrl(packet.url()) != null) {
+            MutableComponent link = Component.literal("[Open URL]");
+            link.setStyle(link.getStyle()
+                .withColor(ChatFormatting.BLUE)
+                .withUnderlined(true)
+                .withClickEvent(new ClickEvent.OpenUrl(URI.create(packet.url())))
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to open the pack url")))
+            );
+
+            msg.append(link).append(" ");
+        }
+        // [Meteor-] end
 
         MutableComponent acceptance = Component.literal("[Accept Pack]");
         acceptance.setStyle(acceptance.getStyle()
@@ -145,7 +151,6 @@ public class ServerSpoof extends Module {
             .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to accept and apply the pack.")))
         );
 
-        msg.append(link).append(" ");
         msg.append(acceptance).append(".");
     }
 
