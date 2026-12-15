@@ -5,6 +5,9 @@
 
 package meteordevelopment.meteorclient.systems.modules.world;
 
+// [Meteor-] start
+import com.j1mal.meteorminus.mixin.AllayAccessor;
+// [Meteor-] end
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Categories;
@@ -18,6 +21,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.Animal;
+// [Meteor-] start
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.item.ItemStack;
+// [Meteor-] end
 import net.minecraft.world.phys.EntityHitResult;
 
 import java.util.LinkedHashMap;
@@ -92,21 +100,16 @@ public class AutoBreed extends Module {
     @EventHandler
     private void onTick(TickEvent.Pre event) {
         for (Entity entity : mc.level.entitiesForRendering()) {
-            if (!(entity instanceof Animal animal)) continue;
-
-            if (!entities.get().contains(animal.getType())
-                || !mobAgeFilter.get().test(animal)
-                || animalsFed.containsKey(animal)
-                || !PlayerUtils.isWithin(animal, range.get())
-                || !animal.isFood(hand.get() == InteractionHand.MAIN_HAND ? mc.player.getMainHandItem() : mc.player.getOffhandItem()))
-                continue;
+            // [Meteor-] start
+            if (!canFeed(entity)) continue;
 
             Rotations.rotate(Rotations.getYaw(entity), Rotations.getPitch(entity), -100, () -> {
-                EntityHitResult location = new EntityHitResult(animal, animal.getBoundingBox().getCenter());
-                mc.gameMode.interact(mc.player, animal, location, hand.get());
+                EntityHitResult location = new EntityHitResult(entity, entity.getBoundingBox().getCenter());
+                mc.gameMode.interact(mc.player, entity, location, hand.get());
                 mc.player.swing(hand.get(), mc.player.getItemInHand(hand.get()).getInteractAnimation(), false);
-                animalsFed.putLast(animal, tickCounter);
+                animalsFed.putLast(entity, tickCounter);
             });
+            // [Meteor-] end
             break;
         }
 
@@ -117,5 +120,27 @@ public class AutoBreed extends Module {
             tickCounter++;
         }
     }
+
+    // [Meteor-] start
+    private boolean canFeed(Entity entity) {
+        if (!entities.get().contains(entity.getType())
+            || animalsFed.containsKey(entity)
+            || !PlayerUtils.isWithin(entity, range.get()))
+            return false;
+
+        ItemStack stack = mc.player.getItemInHand(hand.get());
+
+        if (entity instanceof Animal animal) return mobAgeFilter.get().test(animal) && animal.isFood(stack);
+
+        // Allays only duplicate while dancing and off cooldown; otherwise the interaction hands them the item.
+        if (entity instanceof Allay allay) {
+            return allay.isDancing()
+                && stack.is(ItemTags.DUPLICATES_ALLAYS)
+                && allay.getEntityData().get(AllayAccessor.meteorMinus$getDataCanDuplicate());
+        }
+
+        return false;
+    }
+    // [Meteor-] end
 
 }
