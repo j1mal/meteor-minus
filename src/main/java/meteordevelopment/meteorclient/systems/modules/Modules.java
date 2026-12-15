@@ -240,6 +240,12 @@ public class Modules extends System<Modules> {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     private void onKeyBinding(KeyInputEvent event) {
+        // [Meteor-] start
+        if (event.action != KeyAction.Release && isBinding() && !awaitingKeyRelease) {
+            event.cancel();
+            return;
+        }
+        // [Meteor-] end
         if (event.action == KeyAction.Release && onBinding(true, event.key(), event.modifiers())) event.cancel();
     }
 
