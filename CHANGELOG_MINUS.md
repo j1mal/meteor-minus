@@ -8,5 +8,6 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 |-------|-------|--------|-------|
 | issue 6839 | Tracers offscreen mode is misleading | FIXED | Offscreen check now tests feet, center and head of the interpolated position. |
 | issue 6777 | Server Spoof opens server-provided `file:` resource-pack URL | FIXED | `[Open URL]` link is only shown for `http`/`https` pack URLs; malformed URLs no longer throw during packet handling. |
+| issue 6722 | Opening the Hitboxes entity list crashes | FIXED | `WTexture` skips rendering when its texture failed to load instead of passing null to `GuiRenderer`. |
 
 ## Features
