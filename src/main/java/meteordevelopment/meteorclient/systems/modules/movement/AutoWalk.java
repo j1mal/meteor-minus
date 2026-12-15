@@ -58,6 +58,15 @@ public class AutoWalk extends Module {
         .build()
     );
 
+    // [Meteor-] start
+    private final Setting<Boolean> sprint = sgGeneral.add(new BoolSetting.Builder()
+        .name("sprint")
+        .description("Whether to sprint while auto walking. Disable to save hunger; overrides the Sprint module.")
+        .defaultValue(true)
+        .build()
+    );
+    // [Meteor-] end
+
     private final Setting<Boolean> disableOnInput = sgGeneral.add(new BoolSetting.Builder()
         .name("disable-on-input")
         .description("Disable module on manual movement input")
@@ -116,13 +125,44 @@ public class AutoWalk extends Module {
                 case Backwards -> mc.options.keyDown.setDown(true);
                 case Left -> mc.options.keyLeft.setDown(true);
                 case Right -> mc.options.keyRight.setDown(true);
+                // [Meteor-] start
+                case ForwardsLeft -> {
+                    mc.options.keyUp.setDown(true);
+                    mc.options.keyLeft.setDown(true);
+                }
+                case ForwardsRight -> {
+                    mc.options.keyUp.setDown(true);
+                    mc.options.keyRight.setDown(true);
+                }
+                case BackwardsLeft -> {
+                    mc.options.keyDown.setDown(true);
+                    mc.options.keyLeft.setDown(true);
+                }
+                case BackwardsRight -> {
+                    mc.options.keyDown.setDown(true);
+                    mc.options.keyRight.setDown(true);
+                }
+                // [Meteor-] end
             }
         // [Meteor-] start
         } else if (PathManagers.get() instanceof NopPathManager) {
             mc.options.keyUp.setDown(true);
         }
+
+        if (preventsSprint()) mc.options.keySprint.setDown(false);
         // [Meteor-] end
     }
+
+    // [Meteor-] start
+    @EventHandler
+    private void onPostTick(TickEvent.Post event) {
+        if (preventsSprint() && mc.player.isSprinting()) mc.player.setSprinting(false);
+    }
+
+    public boolean preventsSprint() {
+        return isActive() && !sprint.get();
+    }
+    // [Meteor-] end
 
     private void onMovement() {
         if (!disableOnInput.get()) return;
@@ -193,6 +233,12 @@ public class AutoWalk extends Module {
         Forwards,
         Backwards,
         Left,
-        Right
+        Right,
+        // [Meteor-] start
+        ForwardsLeft,
+        ForwardsRight,
+        BackwardsLeft,
+        BackwardsRight
+        // [Meteor-] end
     }
 }

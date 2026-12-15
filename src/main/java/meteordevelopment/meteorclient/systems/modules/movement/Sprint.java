@@ -95,6 +95,9 @@ public class Sprint extends Module {
     }
 
     public boolean shouldSprint() {
+        // [Meteor-] start
+        if (Modules.get().get(AutoWalk.class).preventsSprint()) return false;
+        // [Meteor-] end
         if (mc.gui.screen() != null && !Modules.get().get(GUIMove.class).sprint.get()) return false;
 
         float movement = mode.get() == Mode.Rage
