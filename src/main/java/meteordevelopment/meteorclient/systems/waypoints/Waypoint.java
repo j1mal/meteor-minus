@@ -80,6 +80,9 @@ public class Waypoint implements ISerializable<Waypoint> {
         .name("location")
         .description("The location of the waypoint.")
         .defaultValue(BlockPos.ZERO)
+        // [Meteor-] start
+        .onChanged(this::onPosChanged)
+        // [Meteor-] end
         .build()
     );
 
@@ -177,6 +180,14 @@ public class Waypoint implements ISerializable<Waypoint> {
             icon.set(icons.keySet().iterator().next());
         }
     }
+
+    // [Meteor-] start
+    private void onPosChanged(BlockPos newPos) {
+        // "Set Here" moves the waypoint to the player's block, so it should follow the player's dimension too
+        if (dimension == null || MeteorClient.mc.player == null) return;
+        if (newPos.equals(MeteorClient.mc.player.blockPosition())) dimension.set(PlayerUtils.getDimension());
+    }
+    // [Meteor-] end
 
     public static class Builder {
         private String name = "", icon = "";
