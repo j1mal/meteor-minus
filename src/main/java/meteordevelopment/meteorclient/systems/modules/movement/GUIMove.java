@@ -130,26 +130,32 @@ public class GUIMove extends Module {
 
     @EventHandler
     private void onKey(KeyInputEvent event) {
-        onInput(event.key(), event.action);
+        // [Meteor-] start
+        onInput(true, event.key(), event.action);
+        // [Meteor-] end
     }
 
     @EventHandler
     private void onButton(MouseClickEvent event) {
-        onInput(event.button(), event.action);
+        // [Meteor-] start
+        onInput(false, event.button(), event.action);
+        // [Meteor-] end
     }
 
-    private void onInput(int key, KeyAction action) {
+    // [Meteor-] start
+    private void onInput(boolean isKey, int key, KeyAction action) {
         if (checkSkip()) return;
 
-        pass(mc.options.keyUp, key, action);
-        pass(mc.options.keyDown, key, action);
-        pass(mc.options.keyLeft, key, action);
-        pass(mc.options.keyRight, key, action);
+        pass(mc.options.keyUp, isKey, key, action);
+        pass(mc.options.keyDown, isKey, key, action);
+        pass(mc.options.keyLeft, isKey, key, action);
+        pass(mc.options.keyRight, isKey, key, action);
 
-        if (jump.get()) pass(mc.options.keyJump, key, action);
-        if (sneak.get()) pass(mc.options.keyShift, key, action);
-        if (sprint.get()) pass(mc.options.keySprint, key, action);
+        if (jump.get()) pass(mc.options.keyJump, isKey, key, action);
+        if (sneak.get()) pass(mc.options.keyShift, isKey, key, action);
+        if (sprint.get()) pass(mc.options.keySprint, isKey, key, action);
     }
+    // [Meteor-] end
 
     @EventHandler
     private void onRender3D(Render3DEvent event) {
@@ -186,8 +192,10 @@ public class GUIMove extends Module {
         }
     }
 
-    private void pass(KeyMapping bind, int key, KeyAction action) {
-        if (Input.getKey(bind) != key) return;
+    // [Meteor-] start
+    private void pass(KeyMapping bind, boolean isKey, int key, KeyAction action) {
+        if (!Input.matches(bind, isKey, key)) return;
+        // [Meteor-] end
         if (action == KeyAction.Press) bind.setDown(true);
         if (action == KeyAction.Release) bind.setDown(false);
     }

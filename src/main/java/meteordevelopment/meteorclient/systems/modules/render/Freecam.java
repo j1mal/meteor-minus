@@ -309,7 +309,9 @@ public class Freecam extends Module {
         if (Input.isKeyPressed(KEY_F3)) return;
         if (checkGuiMove()) return;
 
-        if (onInput(event.key(), event.action)) event.cancel();
+        // [Meteor-] start
+        if (onInput(true, event.key(), event.action)) event.cancel();
+        // [Meteor-] end
     }
 
     @Nullable
@@ -377,26 +379,30 @@ public class Freecam extends Module {
             setGoal();
         }
 
-        if (onInput(event.button(), event.action)) event.cancel();
+        // [Meteor-] start
+        if (onInput(false, event.button(), event.action)) event.cancel();
+        // [Meteor-] end
     }
 
-    private boolean onInput(int key, KeyAction action) {
-        if (Input.getKey(mc.options.keyUp) == key) {
+    // [Meteor-] start
+    private boolean onInput(boolean isKey, int key, KeyAction action) {
+        if (Input.matches(mc.options.keyUp, isKey, key)) {
             forward = action != KeyAction.Release;
             mc.options.keyUp.setDown(false);
-        } else if (Input.getKey(mc.options.keyDown) == key) {
+        } else if (Input.matches(mc.options.keyDown, isKey, key)) {
             backward = action != KeyAction.Release;
             mc.options.keyDown.setDown(false);
-        } else if (Input.getKey(mc.options.keyRight) == key) {
+        } else if (Input.matches(mc.options.keyRight, isKey, key)) {
             right = action != KeyAction.Release;
             mc.options.keyRight.setDown(false);
-        } else if (Input.getKey(mc.options.keyLeft) == key) {
+        } else if (Input.matches(mc.options.keyLeft, isKey, key)) {
             left = action != KeyAction.Release;
             mc.options.keyLeft.setDown(false);
-        } else if (Input.getKey(mc.options.keyJump) == key) {
+        } else if (Input.matches(mc.options.keyJump, isKey, key)) {
             up = action != KeyAction.Release;
             mc.options.keyJump.setDown(false);
-        } else if (Input.getKey(mc.options.keyShift) == key) {
+        } else if (Input.matches(mc.options.keyShift, isKey, key)) {
+            // [Meteor-] end
             down = action != KeyAction.Release;
             mc.options.keyShift.setDown(false);
         } else {

@@ -43,8 +43,18 @@ public class Input {
     }
 
     public static boolean isPressed(KeyMapping bind) {
-        return isKeyPressed(getKey(bind)) || isButtonPressed(getKey(bind));
+        // [Meteor-] start
+        InputConstants.Key key = ((KeyMappingAccessor) bind).meteor$getKey();
+        return key.getType() == InputConstants.Type.MOUSE ? isButtonPressed(key.getValue()) : isKeyPressed(key.getValue());
+        // [Meteor-] end
     }
+
+    // [Meteor-] start
+    public static boolean matches(KeyMapping bind, boolean isKey, int value) {
+        InputConstants.Key key = ((KeyMappingAccessor) bind).meteor$getKey();
+        return (key.getType() != InputConstants.Type.MOUSE) == isKey && key.getValue() == value;
+    }
+    // [Meteor-] end
 
     public static boolean isKeyPressed(int key) {
         if (!GuiKeyEvents.canUseKeys) return false;
