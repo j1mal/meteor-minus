@@ -87,12 +87,19 @@ public class AutoWalk extends Module {
 
     @Override
     public void onActivate() {
-        if (mode.get() == Mode.Smart) createGoal();
+        // [Meteor-] start
+        if (mode.get() != Mode.Smart) return;
+
+        if (PathManagers.get() instanceof NopPathManager) warning("Smart mode requires Baritone, walking forwards instead.");
+        else createGoal();
+        // [Meteor-] end
     }
 
     @Override
     public void onDeactivate() {
-        if (mode.get() == Mode.Simple) unpress();
+        // [Meteor-] start
+        if (mode.get() == Mode.Simple || PathManagers.get() instanceof NopPathManager) unpress();
+        // [Meteor-] end
         else PathManagers.get().stop();
     }
 
@@ -110,12 +117,11 @@ public class AutoWalk extends Module {
                 case Left -> mc.options.keyLeft.setDown(true);
                 case Right -> mc.options.keyRight.setDown(true);
             }
-        } else {
-            if (PathManagers.get() instanceof NopPathManager) {
-                info("Smart mode requires Baritone");
-                toggle();
-            }
+        // [Meteor-] start
+        } else if (PathManagers.get() instanceof NopPathManager) {
+            mc.options.keyUp.setDown(true);
         }
+        // [Meteor-] end
     }
 
     private void onMovement() {
