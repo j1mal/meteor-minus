@@ -115,6 +115,29 @@ public class AutoEat extends Module {
         .build()
     );
 
+    // [Meteor-] start
+    private final Setting<Double> healthStopMargin = sgThreshold.add(new DoubleSetting.Builder()
+        .name("health-stop-margin")
+        .description("Once eating because of low health, keep eating until health is this much above the threshold. Avoids start/stop cycling while regenerating.")
+        .defaultValue(0)
+        .range(0, 10)
+        .sliderRange(0, 10)
+        .visible(() -> thresholdMode.get() != ThresholdMode.Hunger)
+        .build()
+    );
+
+    private final Setting<Integer> switchCooldown = sgGeneral.add(new IntSetting.Builder()
+        .name("switch-cooldown")
+        .description("Seconds to wait before eating again after you switch hotbar slots mid-meal. 0 switches straight back to the food.")
+        .defaultValue(3)
+        .range(0, 30)
+        .sliderRange(0, 10)
+        .build()
+    );
+
+    private int cooldownTicks;
+    // [Meteor-] end
+
     // Module state
     public boolean eating;
     private int slot, prevSlot;
@@ -140,6 +163,10 @@ public class AutoEat extends Module {
         if (mc.player == null) return;
         if (Modules.get().get(AutoGap.class).isEating()) return;
 
+        // [Meteor-] start
+        if (cooldownTicks > 0) cooldownTicks--;
+        // [Meteor-] end
+
         // case 1: Already eating
         if (eating) {
             // Stop eating if we shouldn't eat anymore
@@ -147,6 +174,17 @@ public class AutoEat extends Module {
                 stopEating();
                 return;
             }
+
+            // [Meteor-] start
+            // The player picked another hotbar slot mid-meal: leave it selected and back off for a while.
+            int selected = mc.player.getInventory().getSelectedSlot();
+            if (switchCooldown.get() > 0 && slot != SlotUtils.OFFHAND && selected != slot) {
+                prevSlot = selected;
+                stopEating();
+                cooldownTicks = switchCooldown.get() * 20;
+                return;
+            }
+            // [Meteor-] end
 
             // Check if the item in current slot is no longer edible food
             if (!isEdible(mc.player.getInventory().getItem(slot))) {
@@ -167,7 +205,9 @@ public class AutoEat extends Module {
         }
 
         // case 2: Not eating yet but should start
-        if (shouldEat()) {
+        // [Meteor-] start
+        if (cooldownTicks == 0 && shouldEat()) {
+        // [Meteor-] end
             startEating();
         }
     }
@@ -266,7 +306,11 @@ public class AutoEat extends Module {
 
     public boolean shouldEat() {
         if (mc.player == null) return false;
-        boolean healthLow = mc.player.getHealth() <= healthThreshold.get();
+        // [Meteor-] start
+        double healthLimit = healthThreshold.get();
+        if (eating && mc.player.getFoodData().needsFood()) healthLimit += healthStopMargin.get();
+        boolean healthLow = mc.player.getHealth() <= healthLimit;
+        // [Meteor-] end
         boolean hungerLow = mc.player.getFoodData().getFoodLevel() <= hungerThreshold.get();
         if (!thresholdMode.get().test(healthLow, hungerLow)) return false;
 
