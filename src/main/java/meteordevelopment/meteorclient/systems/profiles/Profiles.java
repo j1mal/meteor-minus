@@ -71,7 +71,7 @@ public class Profiles extends System<Profiles> implements Iterable<Profile> {
     @EventHandler
     private void onGameJoined(GameJoinedEvent event) {
         // [Meteor-] start
-        if (ProfileConnectLoader.consumeLoadedOnConnect()) return;
+        if (ProfileConnectLoader.loadedOnConnect()) return;
         // [Meteor-] end
 
         for (Profile profile : this) {

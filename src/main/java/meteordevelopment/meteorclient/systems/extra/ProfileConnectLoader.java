@@ -6,11 +6,17 @@
 package meteordevelopment.meteorclient.systems.extra;
 
 import meteordevelopment.meteorclient.MeteorClient;
+import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.events.world.ServerConnectBeginEvent;
 import meteordevelopment.meteorclient.systems.profiles.Profile;
 import meteordevelopment.meteorclient.systems.profiles.Profiles;
+import meteordevelopment.meteorclient.systems.waypoints.Waypoints;
 import meteordevelopment.meteorclient.utils.PreInit;
 import meteordevelopment.orbit.EventHandler;
+import meteordevelopment.orbit.EventPriority;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static meteordevelopment.meteorclient.MeteorClient.mc;
 
@@ -20,7 +26,7 @@ import static meteordevelopment.meteorclient.MeteorClient.mc;
  * has to be active by then.
  */
 public final class ProfileConnectLoader {
-    private static boolean loadedForConnection;
+    private static final List<Profile> connectProfiles = new ArrayList<>();
 
     private ProfileConnectLoader() {
     }
@@ -32,7 +38,7 @@ public final class ProfileConnectLoader {
 
     @EventHandler
     private static void onServerConnectBegin(ServerConnectBeginEvent event) {
-        loadedForConnection = false;
+        connectProfiles.clear();
         if (event.info == null) return;
 
         // Same key Utils.getWorldName() returns for multiplayer once the connection is up.
@@ -41,20 +47,31 @@ public final class ProfileConnectLoader {
         for (Profile profile : Profiles.get()) {
             if (profile.loadOnJoin.get().contains(name)) {
                 profile.load();
-                loadedForConnection = true;
+                connectProfiles.add(profile);
             }
         }
     }
 
     /**
-     * Called from the game join handler. Returns true once per multiplayer connection if the profiles were already
-     * loaded when it began, so they are not loaded a second time. Singleplayer joins never skip.
+     * Waypoints are stored per world and cannot load before the world exists, so the profile's waypoints are loaded
+     * here instead, after Waypoints has loaded the world's own list on join.
      */
-    public static boolean consumeLoadedOnConnect() {
-        if (mc.isLocalServer()) return false;
+    @EventHandler(priority = EventPriority.LOW)
+    private static void onGameJoined(GameJoinedEvent event) {
+        if (!mc.isLocalServer()) {
+            for (Profile profile : connectProfiles) {
+                if (profile.waypoints.get()) Waypoints.get().load(profile.getFile());
+            }
+        }
 
-        boolean loaded = loadedForConnection;
-        loadedForConnection = false;
-        return loaded;
+        connectProfiles.clear();
+    }
+
+    /**
+     * Called from the profiles' game join handler: true when this multiplayer connection already loaded its profiles,
+     * so they are not loaded a second time. Singleplayer joins never skip.
+     */
+    public static boolean loadedOnConnect() {
+        return !mc.isLocalServer() && !connectProfiles.isEmpty();
     }
 }
