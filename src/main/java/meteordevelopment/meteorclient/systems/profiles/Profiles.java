@@ -8,6 +8,9 @@ package meteordevelopment.meteorclient.systems.profiles;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.game.GameJoinedEvent;
 import meteordevelopment.meteorclient.systems.System;
+// [Meteor-] start
+import meteordevelopment.meteorclient.systems.extra.ProfileConnectLoader;
+// [Meteor-] end
 import meteordevelopment.meteorclient.systems.Systems;
 import meteordevelopment.meteorclient.utils.Utils;
 import meteordevelopment.meteorclient.utils.misc.NbtUtils;
@@ -67,6 +70,10 @@ public class Profiles extends System<Profiles> implements Iterable<Profile> {
 
     @EventHandler
     private void onGameJoined(GameJoinedEvent event) {
+        // [Meteor-] start
+        if (ProfileConnectLoader.consumeLoadedOnConnect()) return;
+        // [Meteor-] end
+
         for (Profile profile : this) {
             if (profile.loadOnJoin.get().contains(Utils.getWorldName())) {
                 profile.load();
