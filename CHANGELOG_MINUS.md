@@ -44,6 +44,8 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6556 | Diagonal auto walk, option for auto jump to climb ladders and vines | IMPLEMENTED | AutoWalk Simple mode gained ForwardsLeft/ForwardsRight/BackwardsLeft/BackwardsRight. Ladder/vine auto-climb not included. Verified in-game: ForwardsLeft at yaw 0 moved +16 X and +15 Z. |
 | issue 6220 | Auto walk can disable sprinting | IMPLEMENTED | New AutoWalk `sprint` setting; when off it releases the sprint key and overrides the Sprint module. Verified in-game with Sprint on: 4.32 b/s with the setting off, 5.61 b/s with it on. |
 | issue 6529 | add a .surface or .below feature | IMPLEMENTED | `.vclip up` / `.vclip down` clip to the nearest spot above/below with a solid floor and two clear, fluid-free blocks, using the existing vclip packet logic. Verified in-game: up 81 to 90 onto a platform, down back to 81, and "No safe floor" with open sky above. |
+| issue 6141 | Auto Eat not fighting against you | IMPLEMENTED | New `switch-cooldown` (default 3 s): switching hotbar slots mid-meal stops eating, keeps your slot, and retries after the cooldown. Verified in-game: pressing 2 mid-meal kept Stone selected, then eating resumed after 3 s. |
+| issue 6121 | Fixing AutoEat cycle during hunger-regen | IMPLEMENTED | New `health-stop-margin`: once eating for low health, continue until health exceeds threshold + margin (only while the food bar can take food). Verified in-game: health pushed to 11 over a threshold of 10, margin 4 kept eating (hunger 11 to 20), margin 0 stopped (hunger stayed 6). |
 
 ## Features
 
@@ -51,6 +53,7 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 |---------|--------|-------|
 | AutoWalk diagonal directions and sprint toggle | IMPLEMENTED | Four diagonal Simple-mode directions and a `sprint` setting that keeps auto walking at walking speed to save hunger (issues 6556, 6220). |
 | `.vclip up` / `.vclip down` | IMPLEMENTED | Floor-seeking vertical clip, like WorldEdit ascend/descend (issue 6529). |
+| AutoEat switch cooldown and health stop margin | IMPLEMENTED | Stops fighting manual slot switches and adds hysteresis to health-based eating (issues 6141, 6121). |
 
 ## Triage backlog
 
@@ -157,11 +160,9 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6151 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6147 | Suggestion Command to make shapes from Marker Module | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6142 | Little freecam tweaks | SKIPPED | Third-party mod/client interaction (Baritone); needs reproduction with that mod installed. |
-| issue 6141 | Auto Eat not Fighting against you | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6140 | Auto Eat on Relog | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6135 | Suggestion Add AimBot for opposite team players (for exmaple, bedwars) | SKIPPED | Out of scope: targets BedWars server. |
 | issue 6124 | If Velocity Have viaversion and viabackward backend have plugin gri... | SKIPPED | Server/anticheat specific (ViaVersion); needs reproduction on that server. |
-| issue 6121 | fixing AutoEat cycle during hunger-regen | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6119 | Capslock | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6104 | Suggestion Nuker breaking seeds and fully grown wheat crops. | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6103 | Suggestion Allow ordering account switcher accounts | SKIPPED | Feature request; not implemented in this pass. |
