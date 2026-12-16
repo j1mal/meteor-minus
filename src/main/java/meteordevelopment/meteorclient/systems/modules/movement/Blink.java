@@ -16,7 +16,16 @@ import meteordevelopment.meteorclient.utils.Utils;
 import meteordevelopment.meteorclient.utils.entity.fakeplayer.FakePlayerEntity;
 import meteordevelopment.meteorclient.utils.misc.Keybind;
 import meteordevelopment.orbit.EventHandler;
+// [Meteor-] start
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ServerboundAttackPacket;
+import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+// [Meteor-] end
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+// [Meteor-] start
+import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
+import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
+// [Meteor-] end
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
@@ -54,6 +63,24 @@ public class Blink extends Module {
         .build()
     );
 
+    // [Meteor-] start
+    private final Setting<Boolean> disableOnAttack = sgGeneral.add(new BoolSetting.Builder()
+        .name("disable-on-attack")
+        .description("Sends the held packets and disables Blink when you attack an entity.")
+        .defaultValue(false)
+        .build()
+    );
+
+    private final Setting<Boolean> disableOnInteract = sgGeneral.add(new BoolSetting.Builder()
+        .name("disable-on-interact")
+        .description("Sends the held packets and disables Blink when you use an item, place a block or interact with an entity.")
+        .defaultValue(false)
+        .build()
+    );
+
+    private boolean disableNextTick;
+    // [Meteor-] end
+
     private final List<ServerboundMovePlayerPacket> packets = new ArrayList<>();
     private FakePlayerEntity model;
     private final Vector3d start = new Vector3d();
@@ -69,6 +96,9 @@ public class Blink extends Module {
 
     @Override
     public void onActivate() {
+        // [Meteor-] start
+        disableNextTick = false;
+        // [Meteor-] end
         if (!Utils.canUpdate()) return;
 
         if (renderOriginal.get()) {
@@ -100,6 +130,14 @@ public class Blink extends Module {
     private void onTick(TickEvent.Post event) {
         if (!Utils.canUpdate()) return;
 
+        // [Meteor-] start
+        if (disableNextTick) {
+            disableNextTick = false;
+            disable();
+            return;
+        }
+        // [Meteor-] end
+
         timer++;
 
         if (delay.get() != 0 && delay.get() <= timer) {
@@ -113,6 +151,16 @@ public class Blink extends Module {
         if (!Utils.canUpdate()) return;
 
         if (sending) return;
+
+        // [Meteor-] start
+        // Flush first so the server sees the real position before the action packet that is about to go out.
+        if (isDisablingAction(event.packet)) {
+            dumpPackets(true);
+            disableNextTick = true;
+            return;
+        }
+        // [Meteor-] end
+
         if (!(event.packet instanceof ServerboundMovePlayerPacket p)) return;
         event.cancel();
 
@@ -131,6 +179,13 @@ public class Blink extends Module {
             packets.add(p);
         }
     }
+
+    // [Meteor-] start
+    private boolean isDisablingAction(Packet<?> packet) {
+        if (disableOnAttack.get() && packet instanceof ServerboundAttackPacket) return true;
+        return disableOnInteract.get() && (packet instanceof ServerboundInteractPacket || packet instanceof ServerboundUseItemOnPacket || packet instanceof ServerboundUseItemPacket);
+    }
+    // [Meteor-] end
 
     @EventHandler
     private void onJoinGame(GameJoinedEvent event) {

@@ -46,6 +46,8 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6529 | add a .surface or .below feature | IMPLEMENTED | `.vclip up` / `.vclip down` clip to the nearest spot above/below with a solid floor and two clear, fluid-free blocks, using the existing vclip packet logic. Verified in-game: up 81 to 90 onto a platform, down back to 81, and "No safe floor" with open sky above. |
 | issue 6141 | Auto Eat not fighting against you | IMPLEMENTED | New `switch-cooldown` (default 3 s): switching hotbar slots mid-meal stops eating, keeps your slot, and retries after the cooldown. Verified in-game: pressing 2 mid-meal kept Stone selected, then eating resumed after 3 s. |
 | issue 6121 | Fixing AutoEat cycle during hunger-regen | IMPLEMENTED | New `health-stop-margin`: once eating for low health, continue until health exceeds threshold + margin (only while the food bar can take food). Verified in-game: health pushed to 11 over a threshold of 10, margin 4 kept eating (hunger 11 to 20), margin 0 stopped (hunger stayed 6). |
+| issue 6373 | Blink: cancel on action | IMPLEMENTED | New `disable-on-attack` and `disable-on-interact` settings: the held movement packets are sent before the action packet, then Blink turns off. Verified in-game: walked to Z 128 while the server still had 125.5; right-click flushed (server 128.09) and disabled Blink with no rubberband. Attack path shares the code but was not separately tested. |
+| issue 5668 | give command bug | FIXED | No longer reproducible: 26.3 `ItemInput.createItemStack` rejects counts above the max stack size and runs `ItemStack.validateStrict`, so `.give` errors before sending. Verified in-game: `.give diamond_sword 5` reports "can only stack up to 1" with no disconnect. |
 
 ## Features
 
@@ -54,6 +56,7 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | AutoWalk diagonal directions and sprint toggle | IMPLEMENTED | Four diagonal Simple-mode directions and a `sprint` setting that keeps auto walking at walking speed to save hunger (issues 6556, 6220). |
 | `.vclip up` / `.vclip down` | IMPLEMENTED | Floor-seeking vertical clip, like WorldEdit ascend/descend (issue 6529). |
 | AutoEat switch cooldown and health stop margin | IMPLEMENTED | Stops fighting manual slot switches and adds hysteresis to health-based eating (issues 6141, 6121). |
+| Blink disable on attack / interact | IMPLEMENTED | Flushes held packets ahead of attacks or interactions so the server sees the real position (issue 6373). |
 
 ## Triage backlog
 
@@ -121,7 +124,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6413 | ExploitPreventer integration | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6381 | Suggestion NoFall Additional Option | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6374 | fix gui scale | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
-| issue 6373 | Blink: cancel on action | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6354 | Suggestion Knockback Displacement Module | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6351 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6349 | (untitled) | SKIPPED | Feature request; not implemented in this pass. |
@@ -224,7 +226,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 5688 | Suggestion Chams for held items | SKIPPED | Feature request; not implemented in this pass. |
 | issue 5682 | Bug cannot change colors on anything esp,tracers etc | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 5676 | Bug Conflict Item icons disappear when Meteor Client GUI is open wi... | SKIPPED | Third-party mod/client interaction (ReplayMod); needs reproduction with that mod installed. |
-| issue 5668 | give command bug | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
 | issue 5652 | Player Finder based on 1.21.8 player compass. | SKIPPED | Feature request; not implemented in this pass. |
 | issue 5641 | (untitled) | SKIPPED | Insufficient information: report is empty or marked incomplete upstream. |
 | issue 5620 | Nofall + Vclip doesn't work | SKIPPED | Reported on Minecraft 1.21.8; needs re-verification on 26.3. |
