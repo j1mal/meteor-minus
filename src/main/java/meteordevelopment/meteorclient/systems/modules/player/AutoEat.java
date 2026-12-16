@@ -129,7 +129,7 @@ public class AutoEat extends Module {
     private final Setting<Integer> switchCooldown = sgGeneral.add(new IntSetting.Builder()
         .name("switch-cooldown")
         .description("Seconds to wait before eating again after you switch hotbar slots mid-meal. 0 switches straight back to the food.")
-        .defaultValue(3)
+        .defaultValue(0)
         .range(0, 30)
         .sliderRange(0, 10)
         .build()
@@ -169,6 +169,11 @@ public class AutoEat extends Module {
 
         // case 1: Already eating
         if (eating) {
+            // [Meteor-] start
+            // shouldEat() re-picks the best food slot, so remember the slot actually being eaten from.
+            int eatingSlot = slot;
+            // [Meteor-] end
+
             // Stop eating if we shouldn't eat anymore
             if (!shouldEat()) {
                 stopEating();
@@ -178,7 +183,7 @@ public class AutoEat extends Module {
             // [Meteor-] start
             // The player picked another hotbar slot mid-meal: leave it selected and back off for a while.
             int selected = mc.player.getInventory().getSelectedSlot();
-            if (switchCooldown.get() > 0 && slot != SlotUtils.OFFHAND && selected != slot) {
+            if (switchCooldown.get() > 0 && eatingSlot != SlotUtils.OFFHAND && selected != eatingSlot) {
                 prevSlot = selected;
                 stopEating();
                 cooldownTicks = switchCooldown.get() * 20;
