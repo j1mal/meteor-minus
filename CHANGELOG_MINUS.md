@@ -43,12 +43,14 @@ Tracks upstream issues and features processed in this fork. Upstream issues are 
 | issue 6545 | Elytra fly / boost crash with exit code -1 | SKIPPED | Exit code -1 with no crash report or log; insufficient information. |
 | issue 6556 | Diagonal auto walk, option for auto jump to climb ladders and vines | IMPLEMENTED | AutoWalk Simple mode gained ForwardsLeft/ForwardsRight/BackwardsLeft/BackwardsRight. Ladder/vine auto-climb not included. Verified in-game: ForwardsLeft at yaw 0 moved +16 X and +15 Z. |
 | issue 6220 | Auto walk can disable sprinting | IMPLEMENTED | New AutoWalk `sprint` setting; when off it releases the sprint key and overrides the Sprint module. Verified in-game with Sprint on: 4.32 b/s with the setting off, 5.61 b/s with it on. |
+| issue 6529 | add a .surface or .below feature | IMPLEMENTED | `.vclip up` / `.vclip down` clip to the nearest spot above/below with a solid floor and two clear, fluid-free blocks, using the existing vclip packet logic. Verified in-game: up 81 to 90 onto a platform, down back to 81, and "No safe floor" with open sky above. |
 
 ## Features
 
 | Feature | Status | Notes |
 |---------|--------|-------|
 | AutoWalk diagonal directions and sprint toggle | IMPLEMENTED | Four diagonal Simple-mode directions and a `sprint` setting that keeps auto walking at walking speed to save hunger (issues 6556, 6220). |
+| `.vclip up` / `.vclip down` | IMPLEMENTED | Floor-seeking vertical clip, like WorldEdit ascend/descend (issue 6529). |
 
 ## Triage backlog
 
@@ -96,7 +98,6 @@ Mechanical first pass over the remaining open upstream issues (title, labels and
 | issue 6537 | BetterToolTips: Add option to visually differentiate hidden item at... | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6535 | Auto stunslam | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6534 | Pearl macro and auto pearl catch with accurate angles | SKIPPED | Feature request; not implemented in this pass. |
-| issue 6529 | add a .surface or .below feature | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6527 | Cart pvp | SKIPPED | Feature request; not implemented in this pass. |
 | issue 6526 | (untitled) | SKIPPED | Reported on Minecraft 1.21.11; needs re-verification on 26.3. |
 | issue 6519 | everything starting to float | SKIPPED | Not yet investigated: needs in-game reproduction on 26.3. |
